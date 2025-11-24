@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxlp18u0dsevt"]
+
+[ext_resource type="PackedScene" uid="uid://dgwxjndqpu0ie" path="res://Assets/eight ball.blend" id="1_3x1sc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7nrh8"]
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5r2bp"]
+radius = 0.0288102
+
+[node name="EightBall" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_7nrh8")
+
+[node name="eight ball" parent="." instance=ExtResource("1_3x1sc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_5r2bp")

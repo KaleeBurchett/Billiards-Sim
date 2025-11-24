@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d21boyvwqiii7"]
+
+[ext_resource type="PackedScene" uid="uid://df33a4fpmrowl" path="res://Assets/five ball.blend" id="1_ug5ac"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_romqf"]
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5r2bp"]
+radius = 0.0288102
+
+[node name="FiveBall" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_romqf")
+
+[node name="five ball" parent="." instance=ExtResource("1_ug5ac")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_5r2bp")

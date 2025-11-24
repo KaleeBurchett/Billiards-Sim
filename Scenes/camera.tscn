@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://dcttevdnynhny"]
+
+[ext_resource type="Script" uid="uid://odn10rrf0t5n" path="res://Scripts/camera.gd" id="1_375tr"]
+[ext_resource type="PackedScene" uid="uid://du4pn5ofnrlpl" path="res://Assets/pool cue.blend" id="2_f1cf7"]
+[ext_resource type="Script" uid="uid://h1l12rm2u38s" path="res://Scripts/pool_cue.gd" id="2_mhsga"]
+
+[sub_resource type="GDScript" id="GDScript_xfji6"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f1cf7"]
+radius = 0.00911425
+height = 1.46807
+
+[node name="Camera" type="Node3D"]
+script = ExtResource("1_375tr")
+
+[node name="Node3D" type="Node3D" parent="."]
+script = SubResource("GDScript_xfji6")
+
+[node name="Camera3D" type="Camera3D" parent="Node3D"]
+transform = Transform3D(-1, -1.00481e-08, -8.68434e-08, 0, 0.993373, -0.114937, 8.74228e-08, -0.114937, -0.993373, 0, 0.160178, -0.0214955)
+
+[node name="PoolCue" type="RigidBody3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.997502, 0.0706444, 0, -0.0706444, 0.997502, 0, 0, 0)
+script = ExtResource("2_mhsga")
+
+[node name="Area3D" type="Area3D" parent="Node3D/PoolCue"]
+
+[node name="pool cue" parent="Node3D/PoolCue" instance=ExtResource("2_f1cf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.281994)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/PoolCue/pool cue"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.00064528, -0.0011345, 0.000483453)
+shape = SubResource("CapsuleShape3D_f1cf7")
+
+[node name="RayCast3D" type="RayCast3D" parent="Node3D/PoolCue"]
+transform = Transform3D(1, 0, 0, 0, -2.31108e-08, 1, 0, -0.528713, -4.37114e-08, 0, 0, 0)
+
+[node name="ChargeTimer" type="Timer" parent="Node3D"]
+process_callback = 0
+one_shot = true
+
+[connection signal="timeout" from="Node3D/ChargeTimer" to="Node3D/PoolCue" method="_on_charge_timer_timeout"]

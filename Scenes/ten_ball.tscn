@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://7f4nwrd6pwu1"]
+
+[ext_resource type="PackedScene" uid="uid://caxr47gn148xm" path="res://Assets/ten ball.blend" id="1_3vdye"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nulrj"]
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5r2bp"]
+radius = 0.0288102
+
+[node name="TenBall" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_nulrj")
+
+[node name="ten ball" parent="." instance=ExtResource("1_3vdye")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_5r2bp")

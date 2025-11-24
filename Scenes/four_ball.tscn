@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://drr5w244ik3qm"]
+
+[ext_resource type="PackedScene" uid="uid://hi10gfrr76yp" path="res://Assets/four ball.blend" id="1_diff2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_aie8x"]
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5r2bp"]
+radius = 0.0288102
+
+[node name="FourBall" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_aie8x")
+
+[node name="four ball" parent="." instance=ExtResource("1_diff2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_5r2bp")

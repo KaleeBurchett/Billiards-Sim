@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://tge13nbhamwh"]
+
+[ext_resource type="PackedScene" uid="uid://bgv8a2lt348kb" path="res://Assets/six ball.blend" id="1_h3cmo"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5fulg"]
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5r2bp"]
+radius = 0.0288102
+
+[node name="SixBall" type="RigidBody3D"]
+physics_material_override = SubResource("PhysicsMaterial_5fulg")
+
+[node name="six ball" parent="." instance=ExtResource("1_h3cmo")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_5r2bp")

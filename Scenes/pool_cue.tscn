@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8jxrg1h8tn6i"]
+
+[ext_resource type="PackedScene" uid="uid://du4pn5ofnrlpl" path="res://Assets/pool cue.blend" id="1_okwb5"]
+[ext_resource type="PackedScene" uid="uid://dcttevdnynhny" path="res://Scenes/camera.tscn" id="2_dydn4"]
+
+[node name="PoolCue" type="RigidBody3D"]
+
+[node name="poolCueMesh" parent="." instance=ExtResource("1_okwb5")]
+
+[node name="Camera" parent="poolCueMesh" instance=ExtResource("2_dydn4")]

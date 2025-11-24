@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdkslsxbtsd4k"]
+
+[ext_resource type="PackedScene" uid="uid://mtia0g6uv6j6" path="res://Assets/cue ball.blend" id="1_n0wbe"]
+[ext_resource type="Script" uid="uid://dpgx3sruoax1l" path="res://Scripts/cue_ball.gd" id="1_w2ues"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_w2ues"]
+friction = 20.0
+rough = true
+bounce = 0.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_n0wbe"]
+radius = 0.0287153
+
+[node name="CueBall" type="RigidBody3D" groups=["cue_ball"]]
+physics_material_override = SubResource("PhysicsMaterial_w2ues")
+script = ExtResource("1_w2ues")
+
+[node name="ballMesh" parent="." instance=ExtResource("1_n0wbe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_n0wbe")
